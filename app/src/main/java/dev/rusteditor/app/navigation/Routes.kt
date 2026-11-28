@@ -13,6 +13,7 @@ sealed class Route(val path: String) {
     data object Explorer : Route("explorer")
     data object Terminal : Route("terminal")
     data object Settings : Route("settings")
+    data object Editor : Route("editor")
     data object NewProject : Route("new_project?template={template}") {
         const val ARG_TEMPLATE = "template"
         fun create(template: String = "binary"): String = "new_project?template=$template"

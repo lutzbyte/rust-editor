@@ -38,6 +38,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private val messageChannel = Channel<String>(Channel.BUFFERED)
     val messages = messageChannel.receiveAsFlow()
 
+    private val openChannel = Channel<String>(Channel.BUFFERED)
+
+    /** Path proyek yang harus dibuka di editor. */
+    val openRequests = openChannel.receiveAsFlow()
+
     /** null = sedang memuat. */
     val recents: StateFlow<List<RecentProject>?> = store.projects
         .map<List<RecentProject>, List<RecentProject>?> { it }
@@ -76,7 +81,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 return@launch
             }
             store.upsert(project.copy(lastOpened = System.currentTimeMillis()))
-            messageChannel.send("Opened \"${project.name}\". The code editor arrives in Phase 3.")
+            openChannel.send(project.path)
         }
     }
 
@@ -101,7 +106,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             store.upsert(
                 RecentProject(dir.name, dir.absolutePath, System.currentTimeMillis(), template)
             )
-            messageChannel.send("Opened \"${dir.name}\". The code editor arrives in Phase 3.")
+            openChannel.send(dir.absolutePath)
         }
     }
 

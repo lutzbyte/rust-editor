@@ -77,7 +77,7 @@ class AutoIndentTest {
 
     @Test
     fun dedentsClosingBrace() {
-        val new = TextFieldValue("{\n    }", TextRange(6))
+        val new = TextFieldValue("{\n    }", TextRange(7))
         val r = AutoIndent.apply(new, TextDiff.compute("{\n    ", new.text), 4)!!
         assertEquals("{\n}", r.text)
         assertEquals(3, r.selection.start)
