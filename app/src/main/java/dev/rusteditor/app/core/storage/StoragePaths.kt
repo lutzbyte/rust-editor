@@ -7,9 +7,20 @@ import java.io.File
 
 object StoragePaths {
     const val WORKSPACE_DIR_NAME = "RustEditor"
+    private const val EXTERNAL_STORAGE_AUTHORITY = "com.android.externalstorage.documents"
 
     fun defaultWorkspace(): File =
         File(Environment.getExternalStorageDirectory(), WORKSPACE_DIR_NAME)
+
+    /** Memastikan folder workspace ada agar picker bisa langsung membukanya. */
+    fun ensureWorkspaceExists(): Boolean {
+        val dir = defaultWorkspace()
+        return dir.isDirectory || dir.mkdirs()
+    }
+
+    /** URI awal untuk OpenDocumentTree: langsung ke /storage/emulated/0/RustEditor/. */
+    fun workspaceInitialUri(): Uri =
+        DocumentsContract.buildDocumentUri(EXTERNAL_STORAGE_AUTHORITY, "primary:$WORKSPACE_DIR_NAME")
 
     /** Mengubah URI hasil OpenDocumentTree menjadi path; null jika tidak didukung. */
     fun treeUriToPath(uri: Uri): String? {

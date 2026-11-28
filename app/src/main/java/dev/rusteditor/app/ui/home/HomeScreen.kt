@@ -71,6 +71,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.rusteditor.app.R
 import dev.rusteditor.app.core.project.ProjectTemplate
+import dev.rusteditor.app.core.storage.StoragePaths
 import dev.rusteditor.app.core.util.TimeFormat
 import dev.rusteditor.app.data.RecentProject
 import dev.rusteditor.app.ui.components.EmptyState
@@ -117,7 +118,8 @@ fun HomeScreen(
 
     val openExisting: () -> Unit = {
         if (storage.hasAccess) {
-            openTree.launch(null)
+            StoragePaths.ensureWorkspaceExists()
+            openTree.launch(StoragePaths.workspaceInitialUri())
         } else {
             showStorageDialog = true
         }
