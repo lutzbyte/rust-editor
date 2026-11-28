@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="rust_orange">#F46623</color>
+    <color name="rust_background">#101116</color>
+    <color name="rust_surface">#1B1D25</color>
+</resources>
